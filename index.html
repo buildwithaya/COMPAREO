@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPAREO — Bandingkan Harga, Temukan yang Paling Hemat</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <meta name="description"
+        content="Compareo adalah platform pembanding harga antar marketplace Indonesia: Shopee, Tokopedia, Lazada, dan Blibli.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,500&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Minimal Editorial Header (Midnight Blue) -->
+    <header class="site-header masthead">
+        <div class="container">
+            <div class="masthead-top">
+                <div class="masthead-left">
+                    <button type="button" class="header-menu-btn" id="mobileMenuBtn" aria-label="Buka menu"
+                        aria-expanded="false">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                    <span class="masthead-index" aria-hidden="true">001</span>
+                    <span class="masthead-left-meta" aria-label="4 Marketplace aktif">
+                        <span class="meta-live-dot"></span>
+                        <span>4 MARKETPLACES · ID</span>
+                    </span>
+                </div>
+
+                <!-- Centered Compareo Logo -->
+                <a href="#top" class="masthead-wordmark masthead-wordmark-center" aria-label="Compareo Beranda">
+                    <img src="assets/logo-utama.png" alt="Compareo" class="brand-logo-img header-logo-img">
+                </a>
+
+                <div class="masthead-right">
+                    <div class="masthead-socials" aria-label="Sosial media Compareo">
+                        <a href="#" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                    <button type="button" class="header-search-circle" id="focusSearchBtn" aria-label="Cari cepat"
+                        title="Cari cepat (Ctrl+K)">
+                        <i class="ri-search-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="masthead-nav-row" aria-label="Main Navigation">
+                <a href="#hasil" class="masthead-nav-link">Compare</a>
+                <a href="#kategori" class="masthead-nav-link">Categories</a>
+                <a href="#unggulan" class="masthead-nav-link">Features</a>
+                <a href="#panduan" class="masthead-nav-link">How It Works</a>
+                <a href="#kontak" class="masthead-nav-link">Contact</a>
+            </nav>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav" aria-label="Mobile Menu">
+            <a href="#hasil">Compare</a>
+            <a href="#kategori">Categories</a>
+            <a href="#unggulan">Features</a>
+            <a href="#panduan">How It Works</a>
+            <a href="#kontak">Contact</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Editorial Poster Hero (Concept Layout + Midnight Blue) -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-meta-bar">
+                    <div class="hero-meta-left">
+                        <span class="hero-micro-index">001</span>
+                        <span class="hero-micro-brand">Compareo</span>
+                        <span class="hero-micro-sep">/</span>
+                        <span class="hero-badge">
+                            <i class="ri-sparkling-fill"></i>
+                            <span>4 Marketplaces · Real-Time Comparison</span>
+                        </span>
+                    </div>
+                    <div class="hero-meta-right">
+                        <span class="bracket-tag">( id. )</span>
+                        <a href="#hasil" class="hero-mini-circle" aria-label="Lompat ke perbandingan">
+                            <i class="ri-arrow-down-line"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-poster">
+                    <div class="hero-grid">
+                        <div class="hero-left">
+                            <div class="hero-action-pills" aria-hidden="true">
+                                <span class="pill-solid">live</span>
+                                <span class="pill-outline-icon"><i class="ri-scales-3-line"></i></span>
+                            </div>
+
+                            <h1 class="hero-title">
+                                Compare Prices,<br>
+                                Find the <span>Best Deal.</span>
+                            </h1>
+
+                            <p class="hero-subtitle">
+                                One search to check the lowest price, store ratings, items sold, and seller locations
+                                across Shopee, Tokopedia, Lazada, and Blibli.
+                            </p>
+
+                            <!-- Command-style Editorial Search Bar -->
+                            <form class="command-search" id="searchForm" autocomplete="off">
+                                <i class="ri-search-2-line command-icon" aria-hidden="true"></i>
+                                <label for="searchInput" class="sr-only">Cari nama produk atau tempel link
+                                    marketplace</label>
+                                <input type="text" id="searchInput" class="command-input"
+                                    placeholder="Cari produk (mis. iPhone 15) atau tempel link..." autofocus>
+                                <button type="button" class="command-clear" id="clearSearchBtn"
+                                    aria-label="Hapus pencarian">
+                                    <i class="ri-close-line"></i>
+                                </button>
+                                <span class="command-divider" aria-hidden="true"></span>
+                                <button type="button" class="btn-paste" id="pasteLinkBtn"
+                                    title="Tempel link dari clipboard">
+                                    <i class="ri-link-m"></i>
+                                    <span>Tempel Link</span>
+                                </button>
+                                <button type="submit" class="btn-search" id="searchSubmitBtn">
+                                    <span>Cari</span>
+                                    <i class="ri-arrow-right-line"></i>
+                                </button>
+                            </form>
+
+                            <!-- Quick Search Chips (Solid Pill Style from Concept) -->
+                            <div class="quick-chips" role="group" aria-label="Pencarian cepat">
+                                <span class="quick-label">Populer :</span>
+                                <button type="button" class="chip-btn active" data-query="iPhone 15">iPhone 15</button>
+                                <button type="button" class="chip-btn" data-query="Mechanical Keyboard">Mechanical
+                                    Keyboard</button>
+                                <button type="button" class="chip-btn" data-query="Air Fryer">Air Fryer</button>
+                                <button type="button" class="chip-btn" data-query="Skincare">Skincare</button>
+                                <button type="button" class="chip-btn" data-query="Sepatu Lari">Sepatu Lari</button>
+                                <button type="button" class="chip-btn" data-query="Mouse Wireless">Mouse Wireless</button>
+                                <button type="button" class="chip-btn" data-query="Jaket Denim">Jaket Denim</button>
+                                <button type="button" class="chip-btn" data-query="Biola Akustik">Biola Akustik</button>
+                            </div>
+
+                            <div class="link-notice" id="linkNotice" role="status">
+                                <i class="ri-checkbox-circle-fill"></i>
+                                <span id="linkNoticeText"></span>
+                            </div>
+
+                            <div class="hero-bottom-tags">
+                                <span class="bracket-tag">( vol. 01 )</span>
+                                <div class="hero-mp-strip" aria-label="Marketplace didukung">
+                                    <span class="hero-mp-chip">
+                                        <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#EE4D2D"
+                                                d="M4 7h16l-1.2 13.2A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.8L4 7z" />
+                                            <path fill="none" stroke="#EE4D2D" stroke-width="2"
+                                                d="M8.5 7a3.5 3.5 0 0 1 7 0" />
+                                            <text x="12" y="17.5" text-anchor="middle" font-size="9.5" font-weight="800"
+                                                fill="#fff" font-family="Arial,sans-serif">S</text>
+                                        </svg>
+                                        Shopee
+                                    </span>
+                                    <span class="hero-mp-chip">
+                                        <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="6" width="18" height="16" rx="3" fill="#03AC0E" />
+                                            <path fill="none" stroke="#03AC0E" stroke-width="2"
+                                                d="M8 6a4 4 0 0 1 8 0" />
+                                            <circle cx="9.2" cy="13.5" r="2.1" fill="#fff" />
+                                            <circle cx="14.8" cy="13.5" r="2.1" fill="#fff" />
+                                            <circle cx="9.2" cy="13.5" r="0.9" fill="#03AC0E" />
+                                            <circle cx="14.8" cy="13.5" r="0.9" fill="#03AC0E" />
+                                        </svg>
+                                        Tokopedia
+                                    </span>
+                                    <span class="hero-mp-chip">
+                                        <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#2563EB"
+                                                d="M12 20.5 3.5 15V7.8L8.2 5l3.8 2.4L15.8 5l4.7 2.8V15L12 20.5z" />
+                                            <path fill="#F97316" d="M12 20.5V7.4L15.8 5l4.7 2.8V15L12 20.5z"
+                                                opacity=".88" />
+                                        </svg>
+                                        Lazada
+                                    </span>
+                                    <span class="hero-mp-chip">
+                                        <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="4" width="18" height="16" rx="4" fill="#0095DA" /><text
+                                                x="12" y="16" text-anchor="middle" font-size="11" font-weight="900"
+                                                fill="#fff" font-family="Arial,sans-serif">B</text>
+                                        </svg>
+                                        Blibli
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Featured Showcase Card (Poster Frame) -->
+                        <div class="hero-showcase">
+                            <div class="showcase-top-label">
+                                <span>featured :</span>
+                                <span class="bracket-tag">[ deal ]</span>
+                            </div>
+                            <article class="showcase-card">
+                                <div class="showcase-media">
+                                    <img src="assets/ip.png" alt="Apple iPhone 15 128GB">
+                                    <span class="showcase-badge">
+                                        <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#EE4D2D"
+                                                d="M4 7h16l-1.2 13.2A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.8L4 7z" />
+                                            <path fill="none" stroke="#EE4D2D" stroke-width="2"
+                                                d="M8.5 7a3.5 3.5 0 0 1 7 0" /><text x="12" y="17.5" text-anchor="middle"
+                                                font-size="9.5" font-weight="800" fill="#fff"
+                                                font-family="Arial,sans-serif">S</text>
+                                        </svg>
+                                        Termurah di Shopee
+                                    </span>
+                                </div>
+                                <div class="showcase-info">
+                                    <div class="showcase-title">Apple iPhone 15 128GB Garansi Resmi</div>
+                                    <div class="showcase-progress" aria-hidden="true">
+                                        <span class="showcase-progress-fill"></span>
+                                    </div>
+                                    <div class="showcase-price-row">
+                                        <div>
+                                            <div class="showcase-price tabular">Rp 12.199.000</div>
+                                            <div class="showcase-sub">Bandingkan dari 4 marketplace</div>
+                                        </div>
+                                        <div class="showcase-old tabular">Rp 12.849.000</div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="showcase-float">
+                                <i class="ri-arrow-down-line"></i>
+                                <span>Hemat Rp 650.000 vs harga tertinggi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Hairline Ticker Strip -->
+        <div class="ticker-strip" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Shopee</span><span class="sep">/</span>
+                <span>Tokopedia</span><span class="sep">/</span>
+                <span>Lazada</span><span class="sep">/</span>
+                <span>Blibli</span><span class="sep">/</span>
+                <span>Harga Real-Time</span><span class="sep">/</span>
+                <span>Paling Hemat Terdeteksi Otomatis</span><span class="sep">/</span>
+                <span>Shopee</span><span class="sep">/</span>
+                <span>Tokopedia</span><span class="sep">/</span>
+                <span>Lazada</span><span class="sep">/</span>
+                <span>Blibli</span><span class="sep">/</span>
+                <span>Harga Real-Time</span><span class="sep">/</span>
+                <span>Paling Hemat Terdeteksi Otomatis</span><span class="sep">/</span>
+            </div>
+        </div>
+
+        <!-- Comparison Workspace -->
+        <section class="workspace" id="hasil">
+            <div class="container">
+                <!-- Editorial Summary Strip (Index Cards) -->
+                <div class="bento-strip" aria-label="Ringkasan harga">
+                    <div class="bento-card highlight">
+                        <div class="bento-top">
+                            <span class="bento-label">Harga Termurah :</span>
+                            <span class="bracket-tag">( 01 )</span>
+                        </div>
+                        <div class="bento-value tabular" id="statMinPrice">—</div>
+                        <div class="bento-sub" id="statMinMeta">Memuat data...</div>
+                    </div>
+
+                    <div class="bento-card">
+                        <div class="bento-top">
+                            <span class="bento-label">Rata-rata Harga :</span>
+                            <span class="bracket-tag">( 02 )</span>
+                        </div>
+                        <div class="bento-value tabular" id="statAvgPrice">—</div>
+                        <div class="bento-sub" id="statAvgMeta">Dari semua listing tampil</div>
+                    </div>
+
+                    <div class="bento-card">
+                        <div class="bento-top">
+                            <span class="bento-label">Potensi Hemat :</span>
+                            <span class="bracket-tag">( 03 )</span>
+                        </div>
+                        <div class="bento-value tabular" id="statSavings">—</div>
+                        <div class="bento-sub" id="statSavingsMeta">Selisih termurah vs termahal</div>
+                    </div>
+                </div>
+
+                <!-- Sticky Filter & Sorting Bar (Concept "related :" Pill Cluster) -->
+                <div class="filter-bar" role="region" aria-label="Filter dan pengurutan">
+                    <div class="filter-left">
+                        <span class="filter-heading">marketplace :</span>
+                        <div class="filter-group" id="marketplaceFilters">
+                            <button type="button" class="mp-pill active" data-mp="ALL">Semua</button>
+                            <button type="button" class="mp-pill" data-mp="Shopee">
+                                <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#EE4D2D"
+                                        d="M4 7h16l-1.2 13.2A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.8L4 7z" />
+                                    <path fill="none" stroke="#EE4D2D" stroke-width="2"
+                                        d="M8.5 7a3.5 3.5 0 0 1 7 0" /><text x="12" y="17.5" text-anchor="middle"
+                                        font-size="9.5" font-weight="800" fill="#fff"
+                                        font-family="Arial,sans-serif">S</text>
+                                </svg>
+                                Shopee
+                            </button>
+                            <button type="button" class="mp-pill" data-mp="Tokopedia">
+                                <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="6" width="18" height="16" rx="3" fill="#03AC0E" />
+                                    <path fill="none" stroke="#03AC0E" stroke-width="2" d="M8 6a4 4 0 0 1 8 0" />
+                                    <circle cx="9.2" cy="13.5" r="2.1" fill="#fff" />
+                                    <circle cx="14.8" cy="13.5" r="2.1" fill="#fff" />
+                                    <circle cx="9.2" cy="13.5" r="0.9" fill="#03AC0E" />
+                                    <circle cx="14.8" cy="13.5" r="0.9" fill="#03AC0E" />
+                                </svg>
+                                Tokopedia
+                            </button>
+                            <button type="button" class="mp-pill" data-mp="Lazada">
+                                <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#2563EB"
+                                        d="M12 20.5 3.5 15V7.8L8.2 5l3.8 2.4L15.8 5l4.7 2.8V15L12 20.5z" />
+                                    <path fill="#F97316" d="M12 20.5V7.4L15.8 5l4.7 2.8V15L12 20.5z" opacity=".88" />
+                                </svg>
+                                Lazada
+                            </button>
+                            <button type="button" class="mp-pill" data-mp="Blibli">
+                                <svg class="mp-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="4" fill="#0095DA" /><text x="12"
+                                        y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#fff"
+                                        font-family="Arial,sans-serif">B</text>
+                                </svg>
+                                Blibli
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-controls">
+                        <div class="sort-wrap">
+                            <label for="sortSelect" class="sr-only">Urutkan produk</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="cheapest">Termurah</option>
+                                <option value="expensive">Termahal</option>
+                                <option value="rating">Rating Tertinggi</option>
+                                <option value="sold">Paling Laris</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line sort-chevron" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="view-toggle" role="group" aria-label="Ubah tampilan hasil">
+                            <button type="button" class="view-btn active" data-view="grid" aria-pressed="true"
+                                title="Tampilan Grid">
+                                <i class="ri-layout-grid-line"></i>
+                                <span>Grid</span>
+                            </button>
+                            <button type="button" class="view-btn" data-view="table" aria-pressed="false"
+                                title="Tampilan Tabel">
+                                <i class="ri-table-line"></i>
+                                <span>Tabel</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Header -->
+                <div class="results-meta">
+                    <h2 class="results-title" id="resultsHeading">
+                        Menampilkan hasil <span>"iPhone 15"</span>
+                    </h2>
+                    <button type="button" class="btn-reset-filter hidden" id="resetFiltersBtn">
+                        <i class="ri-refresh-line"></i>
+                        Reset filter
+                    </button>
+                </div>
+
+                <!-- Skeleton Loading -->
+                <div class="results-grid hidden" id="skeletonContainer" aria-hidden="true">
+                    <div class="skeleton-card">
+                        <div class="skel skel-img"></div>
+                        <div class="skel-body">
+                            <div class="skel" style="height:14px;width:42%;"></div>
+                            <div class="skel" style="height:14px;width:95%;"></div>
+                            <div class="skel" style="height:14px;width:72%;"></div>
+                            <div class="skel" style="height:24px;width:62%;margin-top:8px;"></div>
+                            <div class="skel" style="height:38px;width:100%;margin-top:8px;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skel skel-img"></div>
+                        <div class="skel-body">
+                            <div class="skel" style="height:14px;width:42%;"></div>
+                            <div class="skel" style="height:14px;width:95%;"></div>
+                            <div class="skel" style="height:14px;width:72%;"></div>
+                            <div class="skel" style="height:24px;width:62%;margin-top:8px;"></div>
+                            <div class="skel" style="height:38px;width:100%;margin-top:8px;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skel skel-img"></div>
+                        <div class="skel-body">
+                            <div class="skel" style="height:14px;width:42%;"></div>
+                            <div class="skel" style="height:14px;width:95%;"></div>
+                            <div class="skel" style="height:14px;width:72%;"></div>
+                            <div class="skel" style="height:24px;width:62%;margin-top:8px;"></div>
+                            <div class="skel" style="height:38px;width:100%;margin-top:8px;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skel skel-img"></div>
+                        <div class="skel-body">
+                            <div class="skel" style="height:14px;width:42%;"></div>
+                            <div class="skel" style="height:14px;width:95%;"></div>
+                            <div class="skel" style="height:14px;width:72%;"></div>
+                            <div class="skel" style="height:24px;width:62%;margin-top:8px;"></div>
+                            <div class="skel" style="height:38px;width:100%;margin-top:8px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Results -->
+                <div class="results-grid" id="resultsGrid"></div>
+
+                <!-- Table Comparison View -->
+                <div class="table-wrap hidden" id="resultsTableWrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Marketplace</th>
+                                <th>Harga</th>
+                                <th>Rating &amp; Terjual</th>
+                                <th>Lokasi</th>
+                                <th style="text-align:right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyState">
+                    <div class="empty-icon"><i class="ri-search-eye-line"></i></div>
+                    <h3>Produk tidak ditemukan</h3>
+                    <p>Coba kata kunci lain seperti "iPhone 15", "Mechanical Keyboard", "Air Fryer", atau reset filter
+                        aktif.</p>
+                    <button type="button" class="btn-search" id="emptyResetBtn">Tampilkan Semua Produk</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section (Concept Thumbnail Strip) -->
+        <section class="lookbook-section" id="kategori">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">Popular Picks</div>
+                        <h2 class="section-title">Explore Categories</h2>
+                    </div>
+                    <p class="section-sub">Pick any category below to compare prices across 4 major
+                        marketplaces instantly.</p>
+                </div>
+
+                <div class="lookbook-grid">
+                    <button type="button" class="lookbook-card" data-jump-query="iPhone 15">
+                        <div class="lookbook-media">
+                            <img src="assets/ip.png" alt="Smartphone dan Gadget">
+                            <span class="lookbook-idx">( 01 )</span>
+                        </div>
+                        <div class="lookbook-body">
+                            <div>
+                                <div class="lookbook-cat">Gadget &amp; Tech</div>
+                                <div class="lookbook-meta">Hemat s.d. Rp 650rb</div>
+                            </div>
+                            <span class="lookbook-arrow"><i class="ri-arrow-right-up-line"></i></span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="lookbook-card" data-jump-query="Mechanical Keyboard">
+                        <div class="lookbook-media">
+                            <img src="assets/logitech_mouse.jpg" alt="Keyboard dan Setup">
+                            <span class="lookbook-idx">( 02 )</span>
+                        </div>
+                        <div class="lookbook-body">
+                            <div>
+                                <div class="lookbook-cat">Desk Setup</div>
+                                <div class="lookbook-meta">Hemat s.d. Rp 166rb</div>
+                            </div>
+                            <span class="lookbook-arrow"><i class="ri-arrow-right-up-line"></i></span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="lookbook-card" data-jump-query="Skincare">
+                        <div class="lookbook-media">
+                            <img src="assets/skin.png" alt="Skincare dan Kecantikan">
+                            <span class="lookbook-idx">( 03 )</span>
+                        </div>
+                        <div class="lookbook-body">
+                            <div>
+                                <div class="lookbook-cat">Beauty &amp; Care</div>
+                                <div class="lookbook-meta">Hemat s.d. 15%</div>
+                            </div>
+                            <span class="lookbook-arrow"><i class="ri-arrow-right-up-line"></i></span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="lookbook-card" data-jump-query="Sepatu Lari">
+                        <div class="lookbook-media">
+                            <img src="assets/oxford_shoes.jpg" alt="Sepatu dan Olahraga">
+                            <span class="lookbook-idx">( 04 )</span>
+                        </div>
+                        <div class="lookbook-body">
+                            <div>
+                                <div class="lookbook-cat">Sepatu &amp; Fashion</div>
+                                <div class="lookbook-meta">Hemat s.d. Rp 230rb</div>
+                            </div>
+                            <span class="lookbook-arrow"><i class="ri-arrow-right-up-line"></i></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Editorial Band (Concept "sección del artista" + Vertical Type) -->
+        <section class="features-section" id="unggulan">
+            <div class="container">
+                <div class="features-editorial-layout">
+                    <div class="features-main">
+                        <div class="section-head compact">
+                            <div>
+                                <div class="section-kicker">Key Features</div>
+                                <h2 class="section-title">Why Choose Compareo?</h2>
+                            </div>
+                            <p class="section-sub">Everything you need to discover the smartest price across
+                                marketplaces in one clean view.</p>
+                        </div>
+
+                        <div class="unggulan-grid">
+                            <article class="unggulan-card featured">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-scales-3-line"></i></span>
+                                    <span class="bracket-tag">[ 01 ]</span>
+                                </div>
+                                <h3>4 Marketplace Sekaligus</h3>
+                                <p>Bandingkan harga Shopee, Tokopedia, Lazada, dan Blibli secara bersamaan tanpa perlu
+                                    buka banyak tab.</p>
+                            </article>
+
+                            <article class="unggulan-card">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-price-tag-3-line"></i></span>
+                                    <span class="bracket-tag">[ 02 ]</span>
+                                </div>
+                                <h3>Highlight "Paling Hemat"</h3>
+                                <p>Sistem otomatis menandai opsi termurah dengan aksen hijau agar pilihan paling hemat
+                                    langsung terlihat.</p>
+                            </article>
+
+                            <article class="unggulan-card">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-links-line"></i></span>
+                                    <span class="bracket-tag">[ 03 ]</span>
+                                </div>
+                                <h3>Deteksi Link Otomatis</h3>
+                                <p>Punya tautan produk? Cukup klik Tempel Link untuk langsung mencari pembanding harga
+                                    yang serupa.</p>
+                            </article>
+
+                            <article class="unggulan-card">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-table-line"></i></span>
+                                    <span class="bracket-tag">[ 04 ]</span>
+                                </div>
+                                <h3>Grid &amp; Tabel Side-by-Side</h3>
+                                <p>Beralih cepat antara kartu visual atau tabel perbandingan rapi dengan angka
+                                    tabular-nums.</p>
+                            </article>
+
+                            <article class="unggulan-card">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-shield-check-line"></i></span>
+                                    <span class="bracket-tag">[ 05 ]</span>
+                                </div>
+                                <h3>Rating &amp; Lokasi Jelas</h3>
+                                <p>Cek reputasi bintang, jumlah terjual, dan lokasi pengiriman sebelum memutuskan
+                                    checkout.</p>
+                            </article>
+
+                            <article class="unggulan-card featured">
+                                <div class="unggulan-top">
+                                    <span class="unggulan-icon"><i class="ri-flashlight-line"></i></span>
+                                    <span class="bracket-tag">[ 06 ]</span>
+                                </div>
+                                <h3>Cepat &amp; Tanpa Batas</h3>
+                                <p>Filter harga Min–Max, sorting instan, dan tautan affiliate siap pakai tanpa ribet.</p>
+                            </article>
+                        </div>
+
+                        <div class="editorial-callout">
+                            <span class="callout-num">003.</span>
+                            <span class="callout-divider" aria-hidden="true"></span>
+                            <span class="callout-bracket">( mp. )</span>
+                            <span class="callout-dots" aria-hidden="true">••</span>
+                        </div>
+                    </div>
+
+                    <div class="features-vertical-rail" aria-hidden="true">
+                        <span class="vertical-display">compare.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Step Guide (Concept Showcase Meta Row + Numbered Columns) -->
+        <section class="guide-section" id="panduan">
+            <div class="container">
+                <div class="guide-meta-strip">
+                    <span class="section-kicker">How It Works</span>
+                    <span class="guide-meta-right">01 <span>/</span> 03</span>
+                </div>
+
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">Shop smarter in 3 simple steps</h2>
+                    </div>
+                    <p class="section-sub">Fast, unrestricted, and built ready for live Affiliate API integration.</p>
+                </div>
+
+                <div class="guide-grid">
+                    <article class="guide-card">
+                        <div class="guide-num">01.</div>
+                        <h3>Cari atau Tempel Link</h3>
+                        <p>Ketik nama produk atau tempel URL dari Shopee, Tokopedia, Lazada, atau Blibli langsung di
+                            kolom pencarian.</p>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-num">02.</div>
+                        <h3>Bandingkan Lintas Toko</h3>
+                        <p>Lihat ringkasan harga termurah, rata-rata, dan potensi hemat dengan tampilan Grid atau Tabel
+                            Side-by-Side.</p>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-num">03.</div>
+                        <h3>Checkout Paling Hemat</h3>
+                        <p>Klik tombol beli untuk langsung menuju produk di marketplace pilihanmu dengan harga terbaik.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="section-pill-end" aria-hidden="true">
+                    <span class="pill-page-badge">1</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editorial Bottom Footer (Concept Bottom Strip + Midnight Blue) -->
+    <footer class="site-footer" id="kontak">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <a href="#top" class="footer-wordmark-navy" aria-label="Compareo Beranda">
+                        <img src="assets/logo-utama.png" alt="Compareo" class="brand-logo-img footer-logo-img">
+                    </a>
+                    <p class="footer-desc">
+                        Platform pembanding harga antar marketplace Indonesia — Shopee, Tokopedia, Lazada, dan Blibli —
+                        cepat, transparan, dan modern.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#hasil">Perbandingan Harga</a></li>
+                        <li><a href="#kategori">Kategori Populer</a></li>
+                        <li><a href="#panduan">Cara Kerja</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Marketplace</h4>
+                    <ul>
+                        <li><a href="#hasil" data-footer-mp="Shopee">Shopee</a></li>
+                        <li><a href="#hasil" data-footer-mp="Tokopedia">Tokopedia</a></li>
+                        <li><a href="#hasil" data-footer-mp="Lazada">Lazada</a></li>
+                        <li><a href="#hasil" data-footer-mp="Blibli">Blibli</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-scrubber" aria-hidden="true">
+                <span class="scrubber-thumb"></span>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Compareo. Seluruh hak cipta dilindungi.</span>
+                <span>Siap integrasi Affiliate API (Involve Asia / Accesstrade).</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Affiliate API Service Layer -->
+    <script src="services/affiliateApi.js"></script>
+    <!-- App Controller -->
+    <script src="js/script.js"></script>
+    <!-- Interactive Motion Layer -->
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

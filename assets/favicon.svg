@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Compareo">
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M32.8 8H11a3 3 0 0 0-3 3v21.8a5 5 0 0 0 1.46 3.54l20.2 20.2a5 5 0 0 0 7.08 0L56.54 36.74a5 5 0 0 0 0-7.08l-20.2-20.2A5 5 0 0 0 32.8 8ZM22 17a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"
+    fill="#0F1E3A"
+  />
+</svg>
