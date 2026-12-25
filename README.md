@@ -19,10 +19,6 @@ Compareo aims to simplify online shopping by bringing product price information 
 - **Search Functionality** — Find products easily through the search feature.
 - **User-Friendly Interface** — Enjoy a simple and intuitive browsing experience.
 
-## Project Preview
-
-![Compareo Mockup](mockup%20compareo.png)
-
 ## Tech Stack
 
 - HTML
