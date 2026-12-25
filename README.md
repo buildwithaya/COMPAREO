@@ -1,6 +1,6 @@
 ## ✦ Project Preview
 
-![Compareo Mockup](mockup%20compareo.png)
+![Compareo Mockup](mockup%20compareo.jpg)
 
 # Compareo
 
